@@ -22,7 +22,10 @@ jobs:
       - name: Install Build Tools
         run: |
           sudo apt update
-          sudo apt install -y build-essential cmake ninja-build
+          sudo apt install -y \
+            build-essential \
+            cmake \
+            ninja-build
 
       - name: Configure Project
         run: |
@@ -34,4 +37,4 @@ jobs:
 
       - name: Run Tests
         run: |
-          ctest --test-dir build || true
+          ctest --test-dir build --output-on-failure
